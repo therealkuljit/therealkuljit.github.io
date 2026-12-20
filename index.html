@@ -29,16 +29,16 @@
 <link rel="stylesheet" href="base.css?v=2.1">
 <link rel="stylesheet" href="desktop.css?v=2.1">
 <link rel="stylesheet" href="apps.css?v=2.1">
-<link rel="stylesheet" href="terminal.css?v=2.1">
-<link rel="stylesheet" href="themes.css?v=2.1">
-<link rel="stylesheet" href="mobile.css?v=2.1">
+<link rel="stylesheet" href="terminal.css?v=2.3">
+<link rel="stylesheet" href="themes.css?v=2.3">
+<link rel="stylesheet" href="mobile.css?v=2.3">
 <script defer src="windows.js"></script>
 <script defer src="filesystem.js"></script>
 <script defer src="terminal.js?v=2.1"></script>
 <script defer src="apps.js?v=2.1"></script>
-<script defer src="theme-engine.js?v=2.1"></script>
-<script defer src="mobile.js?v=2.1"></script>
-<script defer src="desktop.js?v=2.1"></script>
+<script defer src="theme-engine.js?v=2.3"></script>
+<script defer src="mobile.js?v=2.3"></script>
+<script defer src="desktop.js?v=2.3"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprite" aria-hidden="true"><defs><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -91,8 +91,8 @@
 <a href="#about" class="skip">Skip to profile</a>
 <header class="read-top">
   <a href="#about" class="brand" aria-label="Kuljit Singh, home"><svg class="ico" aria-hidden="true"><use href="#i-ks"></use></svg></a>
-  <nav aria-label="Portfolio"><a href="#experience">Experience</a><a href="#certs">Certifications</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-  <button data-action="desktop" hidden><svg class="ico" aria-hidden="true"><use href="#i-desktop"></use></svg> Home</button>
+  <nav aria-label="Portfolio"><a href="#experience"><span class="full-label">Experience</span><span class="short-label">Work</span></a><a href="#certs"><span class="full-label">Certifications</span><span class="short-label">Certs</span></a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <button data-action="desktop" aria-label="Home" hidden><svg class="ico" aria-hidden="true"><use href="#i-desktop"></use></svg><span>Home</span></button>
 </header>
 <main>
 <section id="about">
@@ -217,7 +217,7 @@
 </main>
 <footer>Kuljit Singh · Mumbai, India <a href="#about">Back to top</a></footer>
 </div>
-<div id="sky" aria-hidden="true" hidden><canvas id="art"></canvas><canvas id="fade" hidden></canvas></div>
+<div id="sky" aria-hidden="true" hidden><canvas id="art"></canvas><canvas id="drift" hidden></canvas><canvas id="fade" hidden></canvas></div>
 <main id="phone" hidden aria-label="Portfolio home">
   <header id="status"><time data-time="mobile"></time>
     <button data-choose aria-label="Choose theme" aria-haspopup="dialog"><span class="swatch"></span><span data-theme-name></span></button>

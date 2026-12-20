@@ -53,7 +53,7 @@
 #reader section{scroll-margin-top:calc(64px + env(safe-area-inset-top))}
 #reader footer{padding-bottom:max(27px,env(safe-area-inset-bottom))}
 @media(max-width:650px){
- .read-top .brand{display:none}.read-top nav{gap:18px;font-size:.9rem;justify-content:start}
+ .read-top .brand{display:none}.read-top nav{gap:12px;font-size:.875rem;justify-content:space-between;flex:1;flex-wrap:wrap;row-gap:0}
  .read-top button{padding-left:10px;border-left:1px solid var(--line)}
  .read-top{padding-inline:max(15px,env(safe-area-inset-left)) max(15px,env(safe-area-inset-right))}
  #reader main,#reader footer{padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
@@ -138,7 +138,8 @@
  #home .identity-card{padding:14px 0}
  #home .identity-card img{width:clamp(80px,14vw,132px)}
  #home .identity-card h1{font-size:clamp(1.75rem,4.5vw,2.6rem)}
- #home .identity-card p{max-width:22ch;font-size:1rem}
+ #home .identity-card p{max-width:22ch;font-size:1rem;text-wrap:balance}
+ #home .identity-card p span{display:block;font-size:0}
  #grid{align-self:end}
  #favorites{align-self:start}
  #home #grid button{min-height:80px}
@@ -154,7 +155,7 @@
 }
 @media(max-height:520px) and (orientation:landscape){
  #phone{padding-bottom:max(6px,var(--bottom))}
- #home{padding-block:0;gap:6px 13px;grid-template-columns:1fr 1.25fr}
+ #home{padding-block:0;gap:14px 13px;grid-template-columns:1fr 1.25fr;grid-template-rows:minmax(min-content,1.32fr) minmax(min-content,1fr)}
  #status{min-height:44px}
  #home .identity-card{gap:5px;padding:5px 0}#home .identity-card img{width:58px}
  #home .identity-card p{font-size:.85rem}
@@ -172,3 +173,21 @@
  .screen .actions{gap:8px}
 }
 
+
+.read-top .short-label{display:none}
+@media(max-width:650px){
+ .read-top .short-label{display:inline}
+ .read-top .full-label,.read-top nav a[href="#projects"]{display:none}
+ .read-top nav a,.read-top button{min-width:44px;justify-content:center}
+ .read-top{gap:8px}
+}
+@media(max-width:450px){
+ .read-top button span{display:none}
+ .read-top nav{gap:4px;font-size:.875rem}
+ .read-top button .ico{height:22px;width:22px}
+}
+@media(min-width:360px) and (max-width:520px){
+ .choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .choices span{font-size:.8125rem;padding:8px 2px}
+ .choices canvas{aspect-ratio:1.75}
+}

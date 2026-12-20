@@ -8,21 +8,23 @@ const catalog={
 };
 const themeIds=Object.keys(catalog);
 const legacy={blue:'stealth',matrix:'glyph-rain',red:'red-static',alpine:'stealth',plain:'stealth',contour:'surveillance'};
-const defaults={theme:'stealth',low:false,auto:false};
+const defaults={theme:'rain-glass',low:false,auto:false,version:3};
 const pref={...defaults};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const root=document.documentElement;
 const storeKey='kuljit.settings';
 try{
   const p=JSON.parse(localStorage.getItem(storeKey)||'{}');
-  if(Object.hasOwn(catalog,p.theme))pref.theme=p.theme;
+  // Earlier versions saved Stealth on every first visit, even without a user choice.
+  if(p.version!==3&&['stealth','blue'].includes(p.theme)&&!p.auto)pref.theme=defaults.theme;
+  else if(Object.hasOwn(catalog,p.theme))pref.theme=p.theme;
   else if(Object.hasOwn(legacy,p.theme))pref.theme=legacy[p.theme];
   pref.low=p.low===true||p.motion==='off';
   pref.auto=p.auto===true;
 }catch{}
 const Scenes=(()=>{
   const modules=new Map(),loading=new Map();
-  const art=$('#art'),fade=$('#fade'),sky=$('#sky');
+  const art=$('#art'),drift=$('#drift'),fade=$('#fade'),sky=$('#sky');
   let current=null,frameId=0,last=0,elapsed=0,cycle=0,fadeTimer=0,version=0,pageHidden=false;
   const still=()=>pref.low||reduced.matches;
   const lite=()=>still()||innerWidth<760||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
@@ -33,7 +35,7 @@ const Scenes=(()=>{
     if(!loading.has(id)){
       const promise=new Promise((resolve,reject)=>{
         const s=make('script');
-        s.src='themes/'+id+'.js?v=2.1';
+        s.src='themes/'+id+'.js?v=2.3';
         s.onload=s.onerror=()=>{
           s.remove();loading.delete(id);
           if(modules.has(id))resolve(modules.get(id));else reject(Error(id));
@@ -61,27 +63,42 @@ const Scenes=(()=>{
   function create(factory,canvas,preview=false){
     const ctx=canvas.getContext('2d',{alpha:false}),tools=kit(ctx),effect=factory(tools);
     const render=effect.init();
-    let w,h;
+    const composited=!!effect.composite&&!preview;
+    const overlay=composited?drift.getContext('2d'):ctx;
+    let w,h,key='',painted=false;
     function size(){
-      const d=preview?1:Math.min(devicePixelRatio||1,lite()?1:1.5,Math.sqrt(3200000/(innerWidth*innerHeight)));
+      const d=preview?1:Math.min(devicePixelRatio||1,lite()?1:1.35,Math.sqrt((composited?2000000:2700000)/(innerWidth*innerHeight)));
       w=preview?480:Math.max(1,sky.clientWidth);h=preview?240:Math.max(1,sky.clientHeight);
-      canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+      const next=[w,h,d,lite()].join(':');
+      if(next===key)return;
+      key=next;painted=false;
+      canvas.width=Math.max(1,Math.round(w*d));canvas.height=Math.max(1,Math.round(h*d));
+      if(composited){
+        drift.width=canvas.width;drift.height=canvas.height*effect.composite;
+        overlay.setTransform(d,0,0,d,0,0);
+        drift.hidden=false;
+      }
       ctx.setTransform(d,0,0,d,0,0);
       tools.reset();effect.resize(w,h,preview||lite());
     }
     function draw(t,paused){
-      ctx.save();render(t,paused);ctx.restore();
+      if(composited&&painted)return;
+      ctx.save();render(t,paused,overlay);ctx.restore();
+      painted=true;
     }
     size();
-    return {size,draw,destroy:()=>effect.destroy()};
+    return {size,draw,composited,destroy(){
+      effect.destroy();
+      if(composited){drift.hidden=true;drift.width=drift.height=1}
+    }};
   }
   function stop(){
     cancelAnimationFrame(frameId);frameId=0;last=0;
-    clearTimeout(cycle);
+    clearTimeout(cycle);sky.dataset.play='off';
   }
   function tick(now){
     if(!current||asleep()||still())return;
-    const interval=1000/(pref.theme==='stealth'?20:lite()?30:45);
+    const interval=1000/(lite()?30:45);
     if(!last||now-last>=interval-.5){
       if(last)elapsed+=Math.min(.12,(now-last)/1000);
       last=now;current.draw(elapsed,false);
@@ -94,7 +111,8 @@ const Scenes=(()=>{
     if(resize)current.size();
     current.draw(still()?6:elapsed,still());
     if(!still()){
-      frameId=requestAnimationFrame(tick);
+      sky.dataset.play='on';
+      if(!current.composited)frameId=requestAnimationFrame(tick);
       if(pref.auto)cycle=setTimeout(()=>select(themeIds[(themeIds.indexOf(pref.theme)+1)%themeIds.length],true),60000);
     }
   }
@@ -114,7 +132,9 @@ const Scenes=(()=>{
     stop();clearTimeout(fadeTimer);fade.hidden=true;
     if(transition){
       fade.width=art.width;fade.height=art.height;
-      fade.getContext('2d').drawImage(art,0,0);
+      const copy=fade.getContext('2d');
+      copy.drawImage(art,0,0);
+      if(!drift.hidden)copy.drawImage(drift,0,0);
       fade.hidden=false;
       fadeTimer=setTimeout(()=>{fade.hidden=true;fade.width=fade.height=1},620);
     }
@@ -170,7 +190,11 @@ const Scenes=(()=>{
   document.addEventListener('visibilitychange',()=>resume(true));
   window.addEventListener('pagehide',()=>{pageHidden=true;stop()});
   window.addEventListener('pageshow',()=>{if(pageHidden){pageHidden=false;resume(true)}});
-  new ResizeObserver(()=>resume(true)).observe(sky);
+  let resizeTimer;
+  new ResizeObserver(()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(()=>resume(true),110);
+  }).observe(sky);
   return {register:(id,f)=>modules.set(id,f),select,preview,mode,command,resume,sync};
 })();
 
@@ -187,14 +211,14 @@ function settings(body,compact=false){
   }
   section.append(note,opts,grid);
   for(const id of themeIds){
-    const b=make('button'),canvas=make('canvas');b.dataset.scene=id;canvas.setAttribute('aria-hidden','true');
+    const b=make('button'),canvas=make('canvas');b.dataset.scene=id;b.setAttribute('aria-label',catalog[id][0]);canvas.setAttribute('aria-hidden','true');
     b.append(canvas,make('span','',catalog[id][0]));
     b.addEventListener('click',()=>{Scenes.select(id);if(compact)body.close()});
     grid.append(b);Scenes.preview(id,canvas);
   }
   if(!compact){
     const reset=make('button','reset','Reset appearance');
-    reset.addEventListener('click',()=>{Scenes.mode('low',false);Scenes.select('stealth')});
+    reset.addEventListener('click',()=>{Scenes.mode('low',false);Scenes.select(defaults.theme)});
     section.append(reset);
     if(!body.closest('#phone')){
       const tips=make('details');tips.append(make('summary','','Keyboard shortcuts'),

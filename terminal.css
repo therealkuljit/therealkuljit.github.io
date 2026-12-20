@@ -23,10 +23,11 @@
 .short-prompt{display:flex;align-items:baseline;gap:.4ch;margin-top:15px}
 .short-prompt .prompt{margin:0;max-width:55%;overflow-wrap:anywhere}
 .short-prompt input{flex:1;min-width:0;width:auto;margin:0}
+#screens [data-window=terminal] .win-body{touch-action:auto}
 #screens .shell-area{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:0;font-size:1rem}
 #screens .transcript{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:16px 18px 22px;touch-action:pan-y pinch-zoom;scrollbar-width:thin}
 #screens .term-bar{flex:none;overflow-x:auto;scrollbar-width:none;gap:7px;padding:6px 12px;touch-action:pan-x pinch-zoom;border-top:1px solid var(--line)}
-#screens .term-bar button{border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--accent);font:600 .875rem var(--mono);padding:0 14px}
+#screens .term-bar button{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--accent);font:600 .875rem var(--mono);padding:0 14px}
 #screens .input-line{flex:none;background:var(--surface);margin:0;align-items:center;gap:7px;padding:6px 12px}
 #screens .input-line .prompt{max-width:25%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #screens .command{font-size:max(16px,1rem);min-height:44px}

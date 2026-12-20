@@ -9,7 +9,7 @@ function phoneUI(){
     for(const id of ids){
       const b=appButton(id);b.setAttribute('aria-haspopup','dialog');
       b.setAttribute('aria-description','Hold or use Shift and F10 for more options.');
-      if(id==='certs')b.querySelector('span').textContent='Certs';
+      if(id==='certs'){b.querySelector('span').textContent='Certs';b.setAttribute('aria-label','Certs · Certifications')}
       nav.append(b);
     }
   }
@@ -43,7 +43,7 @@ function phoneUI(){
       stack.push(current);history.pushState({mobileApp:id},'','#'+id);
     }
     current=id;
-    home.hidden=true;$('#status').hidden=true;screens.hidden=false;screens.classList.remove('leaving');
+    screens.inert=false;home.hidden=true;$('#status').hidden=true;screens.hidden=false;screens.classList.remove('leaving');
     const page=cache.get(id)||create(id);
     for(const item of cache.values())item.hidden=item!==page;
     page.querySelector('.appbar button').focus({preventScroll:true});
@@ -53,6 +53,7 @@ function phoneUI(){
   }
   function showHome(){
     const last=current;current='';stack.length=0;
+    screens.inert=true;
     $('#status').hidden=false;home.hidden=false;
     function done(){screens.hidden=true;screens.classList.remove('leaving')}
     if(last&&!phone.hidden&&root.dataset.motion!=='off'){
@@ -121,7 +122,8 @@ function phoneUI(){
   });
   function fit(){
     const v=window.visualViewport;
-    if(!v||phone.hidden||v.scale!==1)return;
+    if(!v||phone.hidden)return;
+    if(v.scale!==1){phone.style.height='';phone.style.top='';return}
     const log=screens.querySelector('.screen:not([hidden]) .transcript');
     const atEnd=log&&log.scrollHeight-log.scrollTop-log.clientHeight<35;
     phone.style.height=v.height+'px';phone.style.top=v.offsetTop+'px';
