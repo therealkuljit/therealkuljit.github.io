@@ -3,6 +3,8 @@
 function virtualDisk(){
   const home='/home/kuljit';
   const files=new Map([['/',null],['/home',null],[home,null]]);
+  // Keep a pointer to the semantic source alongside each virtual text file.
+  const sources=new Map();
   const extract=node=>node.textContent.trim().replace(/\s+/g,' ');
   function section(id){
     const root=document.getElementById(id);
@@ -15,13 +17,18 @@ function virtualDisk(){
       return extract(node);
     }).join('\n').trim()
   }
-  for(const id of ['about','experience','skills','education','projects','certs','contact'])files.set(home+'/'+id+'.txt',section(id));
+  for(const id of ['about','experience','skills','education','projects','certs','contact']){
+    const path=home+'/'+id+'.txt';
+    files.set(path,section(id));sources.set(path,{id,node:document.getElementById(id)});
+  }
+  sources.set(home+'/achievements.txt',{id:'achievements'});
   files.set(home+'/achievements.txt',[extract($('#education .award')),extract($('#experience article:last-child li:nth-child(4)')),extract($('#projects details:nth-child(2) p:nth-child(2)'))].join('\n'));
   files.set(home+'/projects',null);
   const slugs=['usefulwindowsutils','quadcopter','sign-language','health-monitor','bluetooth-car'];
   all('#projects details').forEach((item,i)=>{
     const text=all('summary span, time, p, li',item).map(extract).join('\n');
-    files.set(home+'/projects/'+slugs[i]+'.txt',text);
+    const path=home+'/projects/'+slugs[i]+'.txt';
+    files.set(path,text);sources.set(path,{id:'project',node:item});
   });
   files.set(home+'/resume.pdf','PDF');
   files.set(home+'/.welcome','You found the hidden file. Try the commands coffee, penguin or sudo.');
@@ -40,5 +47,5 @@ function virtualDisk(){
       .map(f=>f.slice(prefix.length)+(files.get(f)===null?'/':''))
       .filter(n=>hidden||!n.startsWith('.')).sort();
   }
-  return {home,files,normalize,list};
+  return {home,files,normalize,list,sources};
 }

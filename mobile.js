@@ -47,9 +47,6 @@ function phoneUI(){
     const page=cache.get(id)||create(id);
     for(const item of cache.values())item.hidden=item!==page;
     page.querySelector('.appbar button').focus({preventScroll:true});
-    if(id==='terminal'){
-      const log=page.querySelector('.transcript');log.scrollTop=log.scrollHeight;
-    }
   }
   function showHome(){
     const last=current;current='';stack.length=0;
@@ -129,6 +126,44 @@ function phoneUI(){
     phone.style.height=v.height+'px';phone.style.top=v.offsetTop+'px';
     if(atEnd)log.scrollTop=log.scrollHeight;
   }
+  // Only subscribe while the status bar is visible. Readings stay in this tab.
+  const power=$('#power'),meter=power.querySelector('.battery span');
+  let battery=null,loadingBattery=false,unavailable=false;
+  function updateBattery(){
+    const {level,charging}=battery;
+    if(!Number.isFinite(level)||level<0||level>1){power.hidden=true;return}
+    const percent=Math.round(level*100);
+    const state=charging?(level===1?'Fully charged':'Charging'):'On battery';
+    power.dataset.state=charging?'charging':level<=.2?'low':'normal';
+    power.querySelector('.power-value').textContent=percent+'%';
+    power.querySelector('.ico').toggleAttribute('hidden',!charging);
+    meter.style.width=percent+'%';
+    power.title=state+' · '+percent+'%';
+    power.setAttribute('aria-label',power.title);
+    power.hidden=false;
+  }
+  async function syncBattery(){
+    const visible=!document.hidden&&!phone.hidden&&!home.hidden;
+    if(!visible){
+      battery?.removeEventListener('levelchange',updateBattery);
+      battery?.removeEventListener('chargingchange',updateBattery);
+      power.hidden=true;return;
+    }
+    if(unavailable||loadingBattery||typeof navigator.getBattery!=='function')return;
+    if(!battery){
+      loadingBattery=true;
+      try{battery=await navigator.getBattery();if(!battery)unavailable=true}
+      catch{unavailable=true}
+      finally{loadingBattery=false}
+      return syncBattery();
+    }
+    battery.addEventListener('levelchange',updateBattery);
+    battery.addEventListener('chargingchange',updateBattery);
+    updateBattery();
+  }
+  document.addEventListener('visibilitychange',syncBattery);
+  const observer=new MutationObserver(syncBattery);
+  for(const el of [phone,home])observer.observe(el,{attributes:true,attributeFilter:['hidden']});
   window.visualViewport?.addEventListener('resize',fit);
   window.visualViewport?.addEventListener('scroll',fit);
   return {open,restore,fit,active:()=>current};

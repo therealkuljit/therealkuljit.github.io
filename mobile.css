@@ -71,9 +71,15 @@
 #status{flex:none;gap:17px;min-height:50px;text-shadow:0 1px 4px black;padding-inline:7px;color:#fff;font-family:system-ui,sans-serif}
 #status time{margin-right:auto;font-size:1rem;font-weight:600;letter-spacing:.015em}
 #status [data-choose]{color:#fff;font-size:.8125rem;padding-inline:6px}
-.battery{display:block;width:23px;height:12px;border:1px solid #fffc;border-radius:3px;padding:2px;position:relative}
-.battery:before{content:"";display:block;width:85%;height:100%;border-radius:1px;background:currentColor}
-.battery:after{content:"";position:absolute;right:-4px;top:2.5px;width:2px;height:5px;border-radius:2px;background:currentColor}
+#power{display:flex;align-items:center;gap:5px;font:600 .8125rem/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;flex:none}
+#power .ico{width:15px;height:17px;margin-inline:-3px;color:#8bffc0}
+.battery{width:25px;height:13px;border:1px solid currentColor;border-radius:3px;position:relative;padding:2px}
+.battery span{display:block;height:100%;border-radius:1px;background:currentColor;transition:width .3s ease}
+.battery:after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:5px;border-radius:2px;background:currentColor}
+#power[data-state=charging] .battery{color:#8bffc0}
+#power[data-state=low] .battery{color:#ff999c}
+#status{gap:clamp(8px,3vw,17px)}
+@media(max-width:380px){#status{padding-inline:2px}#status [data-choose]{font-size:.78rem;gap:6px}#power{font-size:.78rem}}
 #home{flex:1;min-height:0;display:grid;grid-template-rows:minmax(min-content,1.24fr) minmax(min-content,1fr) auto;gap:18px;
  overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:7px 3px 3px;
  grid-template-areas:"profile" "apps" "dock";color:#fff}

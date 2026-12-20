@@ -28,16 +28,16 @@
 </script>
 <link rel="stylesheet" href="base.css?v=2.1">
 <link rel="stylesheet" href="desktop.css?v=2.1">
-<link rel="stylesheet" href="apps.css?v=2.1">
-<link rel="stylesheet" href="terminal.css?v=2.3">
+<link rel="stylesheet" href="apps.css?v=2.4">
+<link rel="stylesheet" href="terminal.css?v=2.4">
 <link rel="stylesheet" href="themes.css?v=2.3">
-<link rel="stylesheet" href="mobile.css?v=2.3">
+<link rel="stylesheet" href="mobile.css?v=2.4">
 <script defer src="windows.js"></script>
-<script defer src="filesystem.js"></script>
-<script defer src="terminal.js?v=2.1"></script>
+<script defer src="filesystem.js?v=2.4"></script>
+<script defer src="terminal.js?v=2.4"></script>
 <script defer src="apps.js?v=2.1"></script>
 <script defer src="theme-engine.js?v=2.3"></script>
-<script defer src="mobile.js?v=2.3"></script>
+<script defer src="mobile.js?v=2.4"></script>
 <script defer src="desktop.js?v=2.3"></script>
 </head>
 <body>
@@ -221,7 +221,11 @@
 <main id="phone" hidden aria-label="Portfolio home">
   <header id="status"><time data-time="mobile"></time>
     <button data-choose aria-label="Choose theme" aria-haspopup="dialog"><span class="swatch"></span><span data-theme-name></span></button>
-    <span class="battery" aria-hidden="true"></span>
+    <span id="power" role="img" hidden>
+      <span class="power-value"></span>
+      <svg class="ico" aria-hidden="true" hidden><use href="#i-bolt"></use></svg>
+      <span class="battery" aria-hidden="true"><span></span></span>
+    </span>
   </header>
   <div id="home">
     <section class="identity-card">
