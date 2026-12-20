@@ -1,17 +1,8 @@
-#desktop{position:fixed;inset:0;isolation:isolate;background:#040c19;--top:42px;--bottom:85px;user-select:none}
-#sky,#stars,#rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#sky{z-index:-1;background:#07192e}
-#sky::before{content:"";position:absolute;inset:0;background:url(alpine.webp) 56% center/cover no-repeat}
-[data-theme=matrix] #sky::before{filter:hue-rotate(-69deg) saturate(.78) brightness(.76)}
-[data-theme=red] #sky::before{filter:hue-rotate(143deg) saturate(.72) brightness(.8)}
-[data-wall=plain] #sky::before{background:radial-gradient(ellipse at 75% 25%,#153865,transparent 69%),linear-gradient(135deg,#060f20,#0a1c34)}
-[data-wall=contour] #sky::before{background:#071427 url(contours.svg) center/cover}
-#stars i{position:absolute;background:#ccedff;border-radius:50%;width:2px;height:2px;animation:glow 5s infinite alternate;box-shadow:0 0 5px #bceaff}
-@keyframes glow{from{opacity:.1}to{opacity:.95;transform:scale(1.6)}}
-#panel,#dock,.popover,.window{border:1px solid #93b4df3b;background:#0d1626f5;box-shadow:0 14px 50px #0006,0 2px 7px #0003}
+#desktop{position:fixed;inset:0;isolation:isolate;--top:42px;--bottom:85px;user-select:none}
+#panel,#dock,.popover,.window{border:1px solid var(--line);background:var(--surface);box-shadow:0 14px 50px #0006,0 2px 7px #0003}
 #panel,#dock,.popover{backdrop-filter:blur(18px)}
 #panel,#dock{position:absolute;display:flex;align-items:center}
-#panel{z-index:12;inset:0 0 auto;height:var(--top);border-width:0 0 1px;padding:0 10px;gap:3px;background:#09111eee;box-shadow:0 2px 12px #0004;font-size:.875rem}
+#panel{z-index:12;inset:0 0 auto;height:var(--top);border-width:0 0 1px;padding:0 10px;gap:3px;background:var(--glass);box-shadow:0 2px 12px #0004;font-size:.875rem}
 #panel button,.launcher-head button{display:flex;align-items:center;justify-content:center;gap:8px;height:34px;border-radius:5px;padding:0 9px}
 #panel button:hover,#panel button[aria-expanded=true],.launcher-head button:hover,#appList button:hover{background:#fff2}
 #panel .ico{width:17px;height:17px}
@@ -23,25 +14,25 @@
 #tasks span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #panel #tasks .ico{width:21px;height:21px}
 #panel #tasks .active{background:var(--accent-soft);color:var(--ink);box-shadow:0 2px var(--accent)}
-#panel .reader-link{margin-right:8px;color:#d8e5f4}
+#panel .reader-link{margin-right:8px;color:var(--ink)}
 #dateBtn{font-variant-numeric:tabular-nums;white-space:pre}
 #shortcuts{display:grid;position:absolute;top:calc(var(--top) + 18px);bottom:15px;left:10px;grid-auto-flow:column;grid-template-rows:repeat(6,minmax(0,1fr));gap:3px;max-height:615px}
 #shortcuts button{width:100px;font-weight:500;border-radius:8px;font-size:.875rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-shadow:0 1px 4px #000,0 1px 2px #000}
 #shortcuts button:hover{background:#9dcaff24;box-shadow:inset 0 0 0 1px #cfe5ff3b}
 #shortcuts .ico{width:clamp(37px,6vh,52px);height:clamp(37px,6vh,52px);filter:drop-shadow(0 2px 3px #0006)}
-#dock{bottom:14px;left:50%;transform:translateX(-50%);gap:5px;padding:5px 9px 8px;border-radius:17px;background:#0e192ecf;z-index:2}
+#dock{bottom:14px;left:50%;transform:translateX(-50%);gap:5px;padding:5px 9px 8px;border-radius:17px;background:var(--glass);z-index:2}
 #dock button,#dock a{height:49px;width:49px;display:grid;place-items:center;border-radius:10px;position:relative}
 #dock .ico{width:41px;height:41px;filter:drop-shadow(0 2px 2px #0004);transition:transform .16s}
 #dock :is(button,a):is(:hover,:focus-visible) .ico{transform:translateY(-5px) scale(1.12)}
 #dock .running:before{content:"";position:absolute;bottom:-5px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
-#dock [aria-label]:is(:hover,:focus-visible):after{content:attr(aria-label);position:absolute;bottom:calc(100% + 17px);left:50%;transform:translateX(-50%);padding:6px 10px;font-size:.875rem;border:1px solid var(--line);border-radius:6px;background:#09121f;color:white;white-space:nowrap}
-.divider{margin-inline:4px;background:#abc9ff38;width:1px;height:33px}
+#dock [aria-label]:is(:hover,:focus-visible):after{content:attr(aria-label);position:absolute;bottom:calc(100% + 17px);left:50%;transform:translateX(-50%);padding:6px 10px;font-size:.875rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:white;white-space:nowrap}
+.divider{margin-inline:4px;background:var(--line);width:1px;height:33px}
 .popover{position:absolute;z-index:15;border-radius:12px;padding:16px;top:calc(var(--top) + 6px)}
 #launcher{left:9px;width:370px;max-height:calc(100% - 65px);overflow:auto}
 .launcher-head,.search,#appList button{display:flex;align-items:center;gap:11px}
 .launcher-head img{border-radius:50%}
 .launcher-head button{font-size:.875rem;margin-left:auto;color:var(--muted)}
-.search{margin:16px 0 10px;background:#040d1a;border:1px solid var(--line);padding:10px 13px;border-radius:8px;color:var(--muted)}
+.search{margin:16px 0 10px;background:var(--bg);border:1px solid var(--line);padding:10px 13px;border-radius:8px;color:var(--muted)}
 .search input{border:0;background:transparent;min-width:0;flex:1;outline:none}
 .search:focus-within{border-color:var(--accent)}
 #appList{display:grid;grid-template-columns:1fr 1fr;gap:2px}
@@ -62,7 +53,7 @@
 .win-name .ico{width:22px;height:22px}
 .window:not(.focused) .titlebar{color:var(--muted);filter:saturate(.45)}
 .controls{gap:5px}
-.controls button{width:27px;height:27px;display:grid;place-items:center;color:#d6e0ee;border-radius:50%}
+.controls button{width:27px;height:27px;display:grid;place-items:center;color:var(--ink);border-radius:50%}
 .controls .ico{width:15px;height:15px}
 .controls button:hover{background:#ffffff25}
 .controls [data-win=close]{background:#ffffff13}
@@ -78,15 +69,15 @@
 .nw,.se,.ne,.sw{width:12px;height:12px;cursor:nwse-resize}.ne,.sw{cursor:nesw-resize}
 .se{background:repeating-linear-gradient(135deg,transparent 0 2px,#fff5 2px 3px);clip-path:polygon(100% 0,100% 100%,0 100%)}
 .moving .win-body,.moving iframe{pointer-events:none;user-select:none}
-#lock{position:absolute;inset:0;z-index:20;background:linear-gradient(90deg,#020a1b66,#03173536 66%,#0000),linear-gradient(0deg,#02081949,transparent 50%);display:grid;place-items:center;text-align:center;text-shadow:0 2px 16px #041225}
+#lock{position:absolute;inset:0;z-index:20;background:radial-gradient(ellipse at center,#0005,transparent 75%);display:grid;place-items:center;text-align:center;text-shadow:0 2px 16px #041225}
 #desktop:has(#lock:not([hidden]))>:not(#lock,#sky){visibility:hidden}
 .lock-content{display:flex;align-items:center;flex-direction:column;margin-top:-3vh;animation:appear .35s ease}
 [data-time=large]{font-size:clamp(4.5rem,13vh,8rem);font-weight:500;line-height:1.12;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
-[data-time=day]{font-size:1.22rem;color:#e1f0ff}
+[data-time=day]{font-size:1.22rem;color:var(--ink)}
 .lock-content img{width:clamp(78px,13vh,118px);height:auto;margin:clamp(20px,5.2vh,60px) 0 14px;border-radius:50%;border:3px solid #e4f2ffc9;box-shadow:0 0 0 6px #91caff25,0 6px 26px #00143488}
 #lock h1{font-size:2.1rem;letter-spacing:-.04em;line-height:1.25;margin:0;font-weight:650}
-#lock p{font-size:1.05rem;margin:6px 0 clamp(17px,4.3vh,49px);color:#e9f5ff;text-shadow:0 1px 4px #020d27}
-#lock p span{color:#84d7ff}
+#lock p{font-size:1.05rem;margin:6px 0 clamp(17px,4.3vh,49px);color:var(--ink);text-shadow:0 1px 4px #020d27}
+#lock p span{color:var(--accent)}
 #lock button{display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:9px;font-size:.93rem;font-weight:600}
 #unlock{color:#fff;background:var(--blue);box-shadow:inset 0 0 0 1px #bce4ff5e,0 4px 18px #0003}
 #unlock:hover{filter:brightness(1.12)}
@@ -96,7 +87,7 @@
 #tasks:has(button:nth-child(5)) button span{display:none}
 #panel #tasks:has(button:nth-child(5)) button{padding:0 7px}
 @media(max-width:1110px){
- #tasks button span,#panel .reader-link span{display:none}
+ #tasks button span,#panel [data-theme-name]{display:none}
  #panel #tasks button,#panel #tasks:has(button:nth-child(5)) button{padding:0 5px}
  #panel button{padding:0 7px}
  #tasks{gap:2px}

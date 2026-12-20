@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; frame-src 'self'; object-src 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#091320">
@@ -26,16 +26,19 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Kuljit Singh","url":"https://therealkuljit.github.io/","image":"https://therealkuljit.github.io/kuljit.jpg","jobTitle":"Offensive Security Officer - Junior","worksFor":{"@type":"Organization","name":"Saint-Gobain"},"homeLocation":{"@type":"City","name":"Mumbai, India"},"knowsAbout":["Malware analysis","Security operations","Threat hunting","Python","Penetration testing coordination"],"sameAs":["https://github.com/therealkuljit","https://www.linkedin.com/in/kuljit-singh-01b9b1158/"]}
 </script>
-<link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="desktop.css">
-<link rel="stylesheet" href="apps.css">
-<link rel="stylesheet" href="terminal.css">
-<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="base.css?v=2.1">
+<link rel="stylesheet" href="desktop.css?v=2.1">
+<link rel="stylesheet" href="apps.css?v=2.1">
+<link rel="stylesheet" href="terminal.css?v=2.1">
+<link rel="stylesheet" href="themes.css?v=2.1">
+<link rel="stylesheet" href="mobile.css?v=2.1">
 <script defer src="windows.js"></script>
 <script defer src="filesystem.js"></script>
-<script defer src="terminal.js"></script>
-<script defer src="apps.js"></script>
-<script defer src="desktop.js"></script>
+<script defer src="terminal.js?v=2.1"></script>
+<script defer src="apps.js?v=2.1"></script>
+<script defer src="theme-engine.js?v=2.1"></script>
+<script defer src="mobile.js?v=2.1"></script>
+<script defer src="desktop.js?v=2.1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprite" aria-hidden="true"><defs><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -88,8 +91,8 @@
 <a href="#about" class="skip">Skip to profile</a>
 <header class="read-top">
   <a href="#about" class="brand" aria-label="Kuljit Singh, home"><svg class="ico" aria-hidden="true"><use href="#i-ks"></use></svg></a>
-  <nav aria-label="Portfolio"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-  <button data-action="desktop" hidden><svg class="ico" aria-hidden="true"><use href="#i-desktop"></use></svg> Desktop</button>
+  <nav aria-label="Portfolio"><a href="#experience">Experience</a><a href="#certs">Certifications</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <button data-action="desktop" hidden><svg class="ico" aria-hidden="true"><use href="#i-desktop"></use></svg> Home</button>
 </header>
 <main>
 <section id="about">
@@ -214,15 +217,40 @@
 </main>
 <footer>Kuljit Singh · Mumbai, India <a href="#about">Back to top</a></footer>
 </div>
+<div id="sky" aria-hidden="true" hidden><canvas id="art"></canvas><canvas id="fade" hidden></canvas></div>
+<main id="phone" hidden aria-label="Portfolio home">
+  <header id="status"><time data-time="mobile"></time>
+    <button data-choose aria-label="Choose theme" aria-haspopup="dialog"><span class="swatch"></span><span data-theme-name></span></button>
+    <span class="battery" aria-hidden="true"></span>
+  </header>
+  <div id="home">
+    <section class="identity-card">
+      <img src="kuljit.jpg" alt="" width="90" height="90">
+      <h1>Kuljit Singh</h1>
+      <p>Offensive Security Officer <span>·</span> Malware Analyst</p>
+      <button class="quick" data-action="read"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg>Quick view</button>
+    </section>
+    <nav id="grid" aria-label="Portfolio apps"></nav>
+    <nav id="favorites" aria-label="Pinned apps"></nav>
+  </div>
+  <div id="screens" hidden></div>
+</main>
+<dialog id="contextMenu" aria-labelledby="menuTitle">
+  <h2 id="menuTitle"></h2><button id="openChosen">Open</button>
+  <button id="copyChosen">Copy link</button><button data-dismiss>Cancel</button>
+</dialog>
+<dialog id="chooser" aria-label="Theme picker">
+  <header><h2>Themes</h2><button data-dismiss aria-label="Close theme picker"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></header>
+</dialog>
 <div id="desktop" hidden>
-  <div id="sky" aria-hidden="true"><div id="stars"></div><canvas id="rain"></canvas></div>
+
   <header id="panel">
     <button id="launch" aria-haspopup="true" aria-controls="launcher" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-ks"></use></svg><span>Applications</span><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
     <button id="showDesktop" title="Show desktop" aria-label="Show desktop"><svg class="ico" aria-hidden="true"><use href="#i-desktop"></use></svg></button>
     <button data-app="terminal" title="Open terminal" aria-label="Open terminal"><svg class="ico" aria-hidden="true"><use href="#i-shell"></use></svg></button>
     <div id="tasks" role="group" aria-label="Open windows"></div>
-    <button data-action="read" class="reader-link"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg><span>Reader view</span></button>
-    <button data-app="settings" aria-label="Appearance settings" title="Appearance settings"><svg class="ico" aria-hidden="true"><use href="#i-moon"></use></svg></button>
+    <button data-action="read" class="reader-link" aria-label="Quick view"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg><span>Quick view</span></button>
+    <button data-choose title="Choose theme" aria-label="Choose theme" aria-haspopup="dialog"><span class="swatch"></span><span data-theme-name></span><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
     <button id="full" aria-label="Enter fullscreen" title="Enter fullscreen"><svg class="ico" aria-hidden="true"><use href="#i-screen"></use></svg></button>
     <button id="dateBtn" aria-expanded="false" aria-controls="calendar"><time data-time="panel"></time></button>
     <button id="lockBtn" aria-label="Lock desktop" title="Lock desktop"><svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg></button>
@@ -231,19 +259,20 @@
   <nav id="dock" aria-label="Pinned applications"></nav>
   <div id="windows"></div>
   <nav id="launcher" class="popover" aria-label="All applications" hidden>
-    <div class="launcher-head"><img src="kuljit.jpg" alt="" width="42" height="42"><strong>Kuljit Singh</strong><button data-action="read"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg> Reader view</button></div>
+    <div class="launcher-head"><img src="kuljit.jpg" alt="" width="42" height="42"><strong>Kuljit Singh</strong><button data-action="read"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg> Quick view</button></div>
     <label class="search"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" id="search" autocomplete="off" aria-label="Search applications" placeholder="Search applications"></label>
     <div id="appList"></div><p id="noApps" hidden>No matching applications.</p>
   </nav>
   <div id="calendar" class="popover" hidden></div>
   <section id="lock" role="dialog" aria-modal="true" aria-label="Welcome to Kuljit Singh's portfolio" hidden>
+    <button data-choose aria-label="Choose theme" aria-haspopup="dialog"><span class="swatch"></span><span data-theme-name></span><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
     <div class="lock-content">
       <time data-time="large"></time><time data-time="day"></time>
       <img src="kuljit.jpg" alt="" width="112" height="112">
       <h1>Kuljit Singh</h1>
       <p>Offensive Security Officer <span>·</span> Malware Analyst</p>
       <button id="unlock"><svg class="ico" aria-hidden="true"><use href="#i-enter"></use></svg> Unlock desktop <kbd>Enter</kbd></button>
-      <button data-action="read"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg> Read as a page</button>
+      <button data-action="read"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg> Quick view</button>
     </div>
   </section>
 </div>

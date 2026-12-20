@@ -1,25 +1,38 @@
 'use strict';
 function terminal(body,close){
-  const disk=virtualDisk(),history=[];
+  const disk=virtualDisk(),history=[],compact=!!body.closest('#phone');
   let cwd=disk.home,previous=cwd,cursor=0,draft='',lastTab='';
   const log=make('div','transcript'),line=make('form','input-line'),prefix=make('span','prompt'),input=make('input','command');
   log.setAttribute('role','log');log.setAttribute('aria-label','Command output');
   input.autocomplete='off';input.spellcheck=false;input.maxLength=1024;input.setAttribute('aria-label','Terminal command');
   input.setAttribute('autocapitalize','off');
   const toolbar=make('div','term-bar');
-  for(const [label,cmd] of [['Help','help'],['Files','ls'],['History','history'],['Clear','clear']]){
-    const b=make('button','',label);b.addEventListener('click',()=>{run(cmd);input.focus()});toolbar.append(b)
+  const quick=['help','about','skills','certs','projects','contact','theme','ls','history','clear'];
+  toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Quick commands');
+  for(const [label,cmd] of compact?quick.map(k=>[k,k]):[['Help','help'],['Files','ls'],['History','history'],['Clear','clear']]){
+    const b=make('button','',label);b.addEventListener('click',()=>{run(cmd);if(!compact)input.focus()});toolbar.append(b)
   }
   const area=make('div','shell-area');
-  body.tabIndex=-1;line.append(prefix,input);area.append(log,line);body.append(toolbar,area);
+  body.tabIndex=-1;line.append(prefix,input);
+  if(compact){
+    const send=make('button','submit-command');send.type='submit';send.append(icon('enter'));
+    send.setAttribute('aria-label','Run command');line.append(send);
+    input.enterKeyHint='send';input.placeholder='Type a command';
+    area.append(log,toolbar,line);body.append(area);
+  }else{area.append(log,line);body.append(toolbar,area)}
   area.addEventListener('click',e=>{if(!getSelection().toString()&&!e.target.closest('a,button'))input.focus()});
-  const scroll=()=>{area.scrollTop=area.scrollHeight};
+  const scroll=()=>{const box=compact?log:area;box.scrollTop=box.scrollHeight};
   function print(text='',cls=''){
     log.append(make('div','out '+cls,text));
     while(log.children.length>320)log.firstChild.remove();
   }
   function prompt(node){
     const abbreviated=cwd===disk.home||cwd.startsWith(disk.home+'/')?'~'+cwd.slice(disk.home.length):cwd;
+    const sign=catalog[pref.theme][1];
+    if(compact||pref.theme!=='stealth'){
+      node.replaceChildren(make('span','identity',compact?'':(pref.theme==='amber'?'KULJIT':'kuljit')+' '),make('span','where',abbreviated+' '),make('span','sign',sign+' '));
+      return;
+    }
     node.replaceChildren(make('span','branches','┌──('),make('span','identity','kuljit㉿portfolio'),make('span','branches',')─['),make('span','where',abbreviated),make('span','branches',']\n└─'),make('span','sign','$ '));
   }
   const help={
@@ -31,7 +44,7 @@ function terminal(body,close){
     cd:'cd <folder> — change directory, ~ for home, - for previous',cat:'cat <file> — read text or open the PDF',
     echo:'echo <text> — display plain text',date:'Show your local date and time',history:'List this session’s commands',
     neofetch:'Show the simulated desktop and current viewport',open:'open <app> — launch a window',
-    theme:'theme [blue|matrix|red] — inspect or change theme',wallpaper:'wallpaper [alpine|contour|plain] — change background',
+    theme:'theme list | set <name> | random | auto [on|off] — change appearance',wallpaper:'Alias for theme',
     clear:'Clear the screen and keep history',exit:'Close Terminal'
   };
   const aliases={certifications:'certs',writeups:'projects',cv:'resume',settings:'settings'};
@@ -104,14 +117,12 @@ function terminal(body,close){
       case 'date':print(new Date().toString());break;
       case 'history':print(history.map((h,i)=>String(i+1).padStart(3)+'  '+h).join('\n'));break;
       case 'theme':case 'wallpaper':{
-        const k=cmd==='theme'?'theme':'wall';
-        if(arg&&!setOption(k,arg))fail('Unknown option: '+arg);
-        print('Current: '+options[k][pref[k]]+'  |  '+Object.keys(options[k]).join(' · '));break;
+        print(Scenes.command(args),'identity');break;
       }
       case 'neofetch':{
         const banner=make('div','fetch');
         const mark=icon('ks'),info=make('div');
-        info.textContent=['kuljit@portfolio','OS       Kali-inspired web desktop','Shell    Portfolio simulator','Theme    '+options.theme[pref.theme],'Display  '+innerWidth+' × '+innerHeight,'Location Mumbai, India'].join('\n');
+        info.textContent=['kuljit@portfolio','OS       Kali-inspired web desktop','Shell    Portfolio simulator','Theme    '+catalog[pref.theme][0],'Display  '+innerWidth+' × '+innerHeight,'Location Mumbai, India'].join('\n');
         banner.append(mark,info);log.append(banner);break;
       }
       case 'sudo':print('Nice try. This desktop runs on curiosity, with no root access.','identity');break;
@@ -141,7 +152,7 @@ function terminal(body,close){
     let choices=commands;
     if(split){
       if(cmd==='open')choices=Object.keys(apps);
-      else if(['theme','wallpaper'].includes(cmd))choices=Object.keys(options[cmd==='theme'?'theme':'wall']);
+      else if(['theme','wallpaper'].includes(cmd))choices=/^(theme|wallpaper) set /.test(head)?themeIds:['set','auto','list','random',...themeIds];
       else if(cmd==='man'||cmd==='help')choices=commands;
       else if(['ls','cat','cd','tree'].includes(cmd)){
         const dir=token.slice(0,token.lastIndexOf('/')+1);
@@ -172,5 +183,8 @@ function terminal(body,close){
     cursor=Math.max(0,Math.min(history.length,cursor+(e.key==='ArrowUp'?-1:1)));
     input.value=history[cursor]??draft;input.setSelectionRange(input.value.length,input.value.length);lastTab=''
   });
-  greeting();prompt(prefix);
+  const refresh=()=>{prompt(prefix);line.classList.toggle('short-prompt',compact||pref.theme!=='stealth')};
+  document.addEventListener('appearance',refresh);
+  greeting();refresh();
+  return ()=>document.removeEventListener('appearance',refresh);
 }
