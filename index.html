@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; frame-src 'self'; object-src 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#091320">
+<title>Kuljit Singh | Offensive Security, Malware Analysis &amp; SOC Operations</title>
+<meta name="description" content="Kuljit Singh is an Offensive Security Officer in Mumbai with experience in malware analysis, SOC operations and Python automation. Explore his work and résumé.">
+<link rel="canonical" href="https://therealkuljit.github.io/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Kuljit Singh | Offensive Security &amp; Malware Analysis">
+<meta property="og:description" content="Explore five engineering projects, experience at Saint-Gobain and eScan, and a Kali-inspired interactive desktop.">
+<meta property="og:url" content="https://therealkuljit.github.io/">
+<meta property="og:image" content="https://therealkuljit.github.io/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kuljit Singh, offensive security and malware analysis, Mumbai, India">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kuljit Singh | Cybersecurity Portfolio">
+<meta name="twitter:description" content="Offensive security, malware analysis and engineering projects from Mumbai, India.">
+<meta name="twitter:image" content="https://therealkuljit.github.io/social.png">
+<meta name="twitter:image:alt" content="Kuljit Singh, offensive security and malware analysis">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Kuljit Singh","url":"https://therealkuljit.github.io/","image":"https://therealkuljit.github.io/kuljit.jpg","jobTitle":"Offensive Security Officer - Junior","worksFor":{"@type":"Organization","name":"Saint-Gobain"},"homeLocation":{"@type":"City","name":"Mumbai, India"},"knowsAbout":["Malware analysis","Security operations","Threat hunting","Python","Penetration testing coordination"],"sameAs":["https://github.com/therealkuljit","https://www.linkedin.com/in/kuljit-singh-01b9b1158/"]}
+</script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="desktop.css">
+<link rel="stylesheet" href="apps.css">
+<link rel="stylesheet" href="terminal.css">
+<link rel="stylesheet" href="mobile.css">
+<script defer src="windows.js"></script>
+<script defer src="filesystem.js"></script>
+<script defer src="terminal.js"></script>
+<script defer src="apps.js"></script>
+<script defer src="desktop.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprite" aria-hidden="true"><defs><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-min" viewBox="0 0 24 24"><path d="M5 16h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-max" viewBox="0 0 24 24"><path d="M5 5h14v14H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M8 8h12v12H8zM4 16V4h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-desktop" viewBox="0 0 24 24"><path d="M2 4h20v13H2zM8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 5v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-unfull" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5v14q5-3 10 0 5-3 10 0V5q-5-3-10 1v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-enter" viewBox="0 0 24 24"><path d="M20 5v10H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shell" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8L22 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H3V3h11v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6m10 0 6-6-6-6M14 3l-4 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-document" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><path d="M2 7h20v13H2zM8 7V4h8v3M2 11q10 5 20 0M12 12v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM8 14l-1 8 5-3 5 3-1-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 12h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M8 15h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-6 6h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M16 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3 10 14M10 5H4v15h15v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<linearGradient id="g-about" x2="0.2" y2="1"><stop stop-color="#54ccfa"/><stop offset="1" stop-color="#2564d6"/></linearGradient><linearGradient id="g-experience" x2="0.2" y2="1"><stop stop-color="#fed677"/><stop offset="1" stop-color="#cd7326"/></linearGradient><linearGradient id="g-projects" x2="0.2" y2="1"><stop stop-color="#64dfff"/><stop offset="1" stop-color="#1679ee"/></linearGradient><linearGradient id="g-certs" x2="0.2" y2="1"><stop stop-color="#fff8de"/><stop offset="1" stop-color="#e9ddc4"/></linearGradient><linearGradient id="g-skills" x2="0.2" y2="1"><stop stop-color="#50e3c6"/><stop offset="1" stop-color="#0e918d"/></linearGradient><linearGradient id="g-education" x2="0.2" y2="1"><stop stop-color="#bb93ff"/><stop offset="1" stop-color="#7247cc"/></linearGradient><linearGradient id="g-terminal" x2="0.2" y2="1"><stop stop-color="#374962"/><stop offset="1" stop-color="#101724"/></linearGradient><linearGradient id="g-contact" x2="0.2" y2="1"><stop stop-color="#64beff"/><stop offset="1" stop-color="#2559cc"/></linearGradient><linearGradient id="g-resume" x2="0.2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cdddf2"/></linearGradient><linearGradient id="g-settings" x2="0.2" y2="1"><stop stop-color="#e3ecfb"/><stop offset="1" stop-color="#8599b5"/></linearGradient><linearGradient id="g-linkedin" x2="0.2" y2="1"><stop stop-color="#2299e2"/><stop offset="1" stop-color="#0260b6"/></linearGradient><linearGradient id="g-github" x2="0.2" y2="1"><stop stop-color="#41495e"/><stop offset="1" stop-color="#1d2432"/></linearGradient><symbol id="i-about" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="url(#g-about)" stroke="#b7ddff" stroke-width="1.5"/><circle cx="28" cy="21" r="9" fill="#fff"/><path d="M12 42c0-14 32-14 32 0q-16 16-32 0Z" fill="#e8f4ff"/></symbol>
+<symbol id="i-projects" viewBox="0 0 56 56"><path d="M2 13Q2 8 7 8h15l6 6h21q5 0 5 5v25H2Z" fill="#1785cd"/><rect x="6" y="16" width="44" height="20" rx="3" fill="#d2f3ff"/><rect x="2" y="19" width="52" height="30" rx="5" fill="url(#g-projects)"/><path d="m21 28-6 6 6 6m14-12 6 6-6 6m-5-14-4 16" fill="none" stroke="#effdff" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-experience" viewBox="0 0 56 56"><path d="M19 17V9q0-2 3-2h12q3 0 3 2v8" fill="none" stroke="#ffcf76" stroke-width="4"/><rect x="3" y="14" width="50" height="34" rx="5" fill="url(#g-experience)"/><path d="M3 27q25 10 50 0v4Q28 41 3 31Z" fill="#774016"/><rect x="23" y="27" width="10" height="11" fill="#fff2ca" rx="2"/></symbol>
+<symbol id="i-skills" viewBox="0 0 56 56"><path d="M28 3 49 10v16q0 16-21 27Q7 42 7 26V10Z" fill="url(#g-skills)" stroke="#99ffe7" stroke-width="2"/><path d="m15 27 7 0 4-10 5 19 4-9h7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-education" viewBox="0 0 56 56"><path d="M11 26v13q17 13 34 0V26Z" fill="#9e79f7"/><path d="m2 21 26-14 26 14-26 14Z" fill="url(#g-education)" stroke="#d7c4ff" stroke-width="1.5"/><path d="m28 21 20 4v16" stroke="#ffce67" stroke-width="2" fill="none"/><circle cx="48" cy="41" r="3" fill="#ffce67"/></symbol>
+<symbol id="i-certs" viewBox="0 0 56 56"><rect x="4" y="9" width="48" height="35" rx="3" fill="url(#g-certs)"/><path stroke="#ac8440" stroke-width="1.5" d="M8 13h40v27H8zM14 20h28M14 25h15M14 30h8" fill="none"/><path d="M33 36 31 52l7-5 7 5-2-16" fill="#f44b52"/><circle cx="38" cy="35" r="9" fill="#ffa923" stroke="#ffde71" stroke-width="3"/><path d="m34 35 3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="i-resume" viewBox="0 0 56 56"><path d="M10 3h24l12 12v35q0 3-3 3H10q-3 0-3-3V6q0-3 3-3" fill="url(#g-resume)"/><path d="M34 3v13h12" fill="#aabbd1"/><path d="M14 17h13M14 22h24" stroke="#91a6c6" stroke-width="2.5"/><rect x="6" y="27" width="45" height="20" rx="3" fill="#ec414b"/><text x="28" y="42" text-anchor="middle" font-size="14" font-weight="bold" font-family="Arial,sans-serif" fill="white">PDF</text></symbol>
+<symbol id="i-contact" viewBox="0 0 56 56"><rect x="3" y="10" width="50" height="37" rx="6" fill="url(#g-contact)"/><path d="M4 15 28 34 52 15M4 43l17-15m14 0 17 15" fill="none" stroke="white" stroke-width="3"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 56 56"><rect x="2" y="6" width="52" height="44" rx="7" fill="url(#g-terminal)" stroke="#a6b6d1" stroke-width="2"/><path d="m13 19 10 9-10 9" stroke="#65e5fc" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 37h13" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="i-settings" viewBox="0 0 56 56"><g fill="url(#g-settings)"><circle cx="28" cy="28" r="20"/><rect x="23" y="3" width="10" height="14" rx="2" transform="rotate(0 28 28)"/><rect x="23" y="3" width="10" height="14" rx="2" transform="rotate(45 28 28)"/><rect x="23" y="3" width="10" height="14" rx="2" transform="rotate(90 28 28)"/><rect x="23" y="3" width="10" height="14" rx="2" transform="rotate(135 28 28)"/><rect x="23" y="3" width="10" height="14" rx="2" transform="rotate(180 28 28)"/><rect x="23" y="3" width="10" height="14" rx="2" transform="rotate(225 28 28)"/><rect x="23" y="3" width="10" height="14" rx="2" transform="rotate(270 28 28)"/><rect x="23" y="3" width="10" height="14" rx="2" transform="rotate(315 28 28)"/></g><circle cx="28" cy="28" r="10" fill="#263957" stroke="#e8f3ff" stroke-width="3"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 56 56"><rect x="4" y="4" width="48" height="48" rx="9" fill="url(#g-linkedin)"/><path d="M13 23h6v20h-6zm11 0h6v3c4-6 14-5 14 5v12h-6V32c0-6-8-6-8 0v11h-6z" fill="white"/><circle fill="#fff" cx="16" cy="16" r="3.6"/></symbol>
+<symbol id="i-github" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#f8fafc"/><path d="M19 48v-5c-7 2-9-2-10-5l-3-3q4-1 7 3 2 3 7 1l2-3c-13-1-15-13-10-19l-1-8q4 0 9 4a29 29 0 0 1 16 0q5-4 9-4l-1 8c5 6 3 18-10 19 3 3 3 5 3 14q-9 4-18 0" fill="#152032"/></symbol>
+<symbol id="i-ks" viewBox="0 0 48 40"><path fill="#50d2ff" d="M4 7h6v10L21 7h8L15 20l11 13h-8L10 23v10H4z"/><path fill="#e6f5ff" d="M31 7h13l-4 6H30l-4 4 15 3 2 5-8 8H23l4-6h6l3-3-15-3-2-5z"/></symbol></defs></svg>
+<div id="reader">
+<a href="#about" class="skip">Skip to profile</a>
+<header class="read-top">
+  <a href="#about" class="brand" aria-label="Kuljit Singh, home"><svg class="ico" aria-hidden="true"><use href="#i-ks"></use></svg></a>
+  <nav aria-label="Portfolio"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <button data-action="desktop" hidden><svg class="ico" aria-hidden="true"><use href="#i-desktop"></use></svg> Desktop</button>
+</header>
+<main>
+<section id="about">
+  <div class="profile">
+    <img src="kuljit.jpg" alt="Kuljit Singh" width="126" height="126">
+    <div><h1>Kuljit Singh</h1><p class="headline">Offensive Security Officer – Junior</p>
+      <div class="location"><svg class="ico" aria-hidden="true"><use href="#i-brief"></use></svg> Saint-Gobain <span></span> <svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg> Mumbai, India</div>
+    </div>
+  </div>
+  <p class="bio">I coordinate penetration tests at Saint-Gobain, from defining scope with application owners to verifying fixes. At eScan, I investigated malware and built Python and Bash scripts to automate repetitive analysis.</p>
+  <div class="actions">
+    <a href="#resume" data-app="resume" class="primary"><svg class="ico" aria-hidden="true"><use href="#i-document"></use></svg> View résumé</a>
+    <a href="#contact" data-app="contact" class="secondary"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg> Contact me</a>
+  </div>
+  <div class="metrics" aria-label="Selected highlights">
+    <a href="#experience" data-app="experience"><strong>40–50</strong><span>Daily alerts at eScan</span></a>
+    <a href="#experience" data-app="experience"><strong><small>Up to</small> 75%</strong><span>Less manual analysis</span></a>
+    <a href="#projects" data-app="projects"><strong>5</strong><span>Engineering projects</span></a>
+  </div>
+</section>
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="timeline">
+    <article>
+      <div class="meta">Aug 2026 – Present</div>
+      <h3>Saint-Gobain</h3><p class="subtitle">Offensive Security Officer – Junior · Mumbai</p>
+      <ul>
+        <li>Coordinate penetration tests from kickoff and scoping through reporting and closure.</li>
+        <li>Work with application owners to understand business risk, document the technology stack and arrange test access.</li>
+        <li>Present findings to stakeholders, support patching and revalidate fixes.</li>
+        <li>Contribute to workflow automation with Python, Power Automate, Obsidian, Markdown and large language models.</li>
+      </ul>
+    </article>
+    <article>
+      <div class="meta">Dec 2025 – Jun 2026</div>
+      <h3>MicroWorld Technologies Inc. (eScan)</h3>
+      <p class="subtitle">Malware Analyst (SOC Operations) · Mumbai</p>
+      <ul>
+        <li>Triaged 40–50 alerts daily using SIEM, firewall, IDS/IPS and endpoint data.</li>
+        <li>Analysed ransomware, trojans, remote access trojans, stealers and droppers to identify persistence, execution chains and command-and-control activity.</li>
+        <li>Mapped threat-hunting findings to MITRE ATT&amp;CK and reviewed EDR/XDR process chains.</li>
+        <li>Automated log parsing, indicator extraction and data correlation in Python and Bash, reducing repetitive manual analysis by up to 75%.</li>
+        <li>Tested Microsoft security updates, eScan components and Windows functionality.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="intro">Software, computer vision and embedded systems</p>
+  <div class="project-list">
+    <details open><summary><span>UsefulWindowsUtils</span><time>May 2026 – Present</time><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+      <div><p>A Python and Tkinter desktop app that brings Windows maintenance, software management and defensive security into one interface.</p>
+      <ul>
+        <li>Manage 265 applications across 21 categories with Winget and Chocolatey, including batch installs and upgrades.</li>
+        <li>Review installed software, apply risk-labelled tweaks and run Windows repair tasks with restore-point prompts.</li>
+        <li>Check file hashes with VirusTotal and compile detection evidence into HTML, DOCX and JSON reports.</li>
+        <li>Integrate Microsoft Defender scans and collect indicators from six threat feeds.</li>
+      </ul><p class="tech">Python · Tkinter · Windows · VirusTotal</p></div>
+    </details>
+    <details><summary><span>Traffic Monitoring Quadcopter</span><time>2024</time><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+      <div><p>I built an aerial traffic-monitoring platform with an APM 2.8 controller and a camera. A Python and OpenCV pipeline detected vehicles in the footage.</p>
+      <p>I calibrated the motors and controller, then tested how altitude, camera angle, lighting and motion affected detection. I documented the design, results and limitations in an IJIRCCE research publication.</p><p class="tech">OpenCV · Python · APM 2.8</p></div>
+    </details>
+    <details><summary><span>Sign Language Detector and Interpreter</span><time>2023</time><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+      <div><p>I built a Raspberry Pi prototype that recognised hand gestures from a live camera feed and displayed translations on the device. I tested lighting, hand position, framing and camera angles to improve recognition.</p><p class="tech">Raspberry Pi · Python · OpenCV</p></div>
+    </details>
+    <details><summary><span>COVID Monitoring System with Hand Sanitisation</span><time>2021</time><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+      <div><p>I programmed an Arduino station to detect a user, coordinate contactless health monitoring and automatically dispense sanitiser. Repeated tests helped me tune sensor thresholds and actuator timing.</p><p class="tech">Arduino · C++ · Sensors</p></div>
+    </details>
+    <details><summary><span>Bluetooth Controlled Car</span><time>2020</time><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+      <div><p>I assembled an Arduino vehicle controlled by an Android device. The controller converted Bluetooth commands into forward, reverse, turning and stop actions through a motor driver.</p><p class="tech">Arduino · C++ · Bluetooth</p></div>
+    </details>
+  </div>
+  <!-- WRITEUP_URLS: no standalone security writeups were listed in the supplied résumé. -->
+</section>
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="groups">
+    <div><dt>SOC operations</dt><dd>SIEM monitoring, alert triage and escalation, incident response, SOC runbooks, EDR/XDR, IDS/IPS, firewall monitoring, Microsoft Sentinel, Splunk, SentinelOne</dd></div>
+    <div><dt>Malware analysis</dt><dd>Static and dynamic analysis, Ghidra, x64DBG, PE Studio, IDA Pro, ProcMon, System Informer, Windows event logs</dd></div>
+    <div><dt>Threat hunting</dt><dd>IOC and C2 analysis, YARA, Sigma, MITRE ATT&amp;CK, VirusTotal, threat feeds, CVE analysis</dd></div>
+    <div><dt>Networks and testing</dt><dd>Wireshark, Burp Suite, TCP/IP, DNS, DHCP, VLANs, Cisco Packet Tracer</dd></div>
+    <div><dt>Languages and automation</dt><dd>Python, Bash, PowerShell, C++, Power Automate, Markdown, Obsidian</dd></div>
+    <div><dt>Platforms</dt><dd>Windows, Linux CLI, GitHub, Azure, AWS</dd></div>
+  </dl>
+</section>
+<section id="certs">
+  <h2>Certifications &amp; learning</h2>
+  <h3>Planned certifications</h3>
+  <ul class="learning">
+    <li><svg class="ico" aria-hidden="true"><use href="#i-medal"></use></svg><span>CompTIA Security+ / CEH</span><small>Planned</small></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-medal"></use></svg><span>Microsoft SC-200<br>Security Operations Analyst</span><small>Planned</small></li>
+  </ul>
+  <h3>Professional development</h3>
+  <p>TryHackMe and Hack The Box learning paths in SOC Level 1 and Blue Team operations.</p>
+</section>
+<section id="education">
+  <h2>Education</h2>
+  <div class="timeline">
+    <article><div class="meta">Jul 2024</div><h3>Thadomal Shahani Engineering College</h3>
+      <p>B.E. in Electronics &amp; Telecommunication</p><p class="subtitle">Mumbai · 7.0/10 CGPA</p></article>
+    <article><div class="meta">Aug 2021</div><h3>Bhausaheb Vartak Polytechnic</h3>
+      <p>Diploma in Electronics &amp; Telecommunication</p><p class="subtitle">Palghar · 92.35%</p>
+      <p class="award"><svg class="ico" aria-hidden="true"><use href="#i-medal"></use></svg> Silver medal · Ranked second in batch</p></article>
+  </div>
+  <h3>Languages</h3><p>English, Hindi, Marathi and Punjabi</p>
+</section>
+<section id="contact">
+  <h2>Contact</h2><p class="intro">Kuljit Singh · Mumbai, India</p>
+  <div class="contacts">
+    <div><a href="mailto:singhkujit@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-contact"></use></svg><span><small>Email</small>singhkujit@gmail.com</span></a>
+      <button data-action="copy" aria-label="Copy email address" title="Copy email address" hidden><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg></button></div>
+    <div><a href="https://github.com/therealkuljit" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg><span><small>GitHub</small>therealkuljit</span><svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a></div>
+    <div><a href="https://www.linkedin.com/in/kuljit-singh-01b9b1158/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg><span><small>LinkedIn</small>Kuljit Singh</span><svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a></div>
+  </div>
+</section>
+<section id="resume">
+  <h2>Résumé</h2>
+  <div class="actions"><a href="Kuljit_Singh_Resume.pdf" class="primary" download><svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg> Download PDF</a><a href="Kuljit_Singh_Resume.pdf" target="_blank" rel="noopener" class="secondary"><svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg> Open PDF</a></div>
+</section>
+</main>
+<footer>Kuljit Singh · Mumbai, India <a href="#about">Back to top</a></footer>
+</div>
+<div id="desktop" hidden>
+  <div id="sky" aria-hidden="true"><div id="stars"></div><canvas id="rain"></canvas></div>
+  <header id="panel">
+    <button id="launch" aria-haspopup="true" aria-controls="launcher" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-ks"></use></svg><span>Applications</span><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+    <button id="showDesktop" title="Show desktop" aria-label="Show desktop"><svg class="ico" aria-hidden="true"><use href="#i-desktop"></use></svg></button>
+    <button data-app="terminal" title="Open terminal" aria-label="Open terminal"><svg class="ico" aria-hidden="true"><use href="#i-shell"></use></svg></button>
+    <div id="tasks" role="group" aria-label="Open windows"></div>
+    <button data-action="read" class="reader-link"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg><span>Reader view</span></button>
+    <button data-app="settings" aria-label="Appearance settings" title="Appearance settings"><svg class="ico" aria-hidden="true"><use href="#i-moon"></use></svg></button>
+    <button id="full" aria-label="Enter fullscreen" title="Enter fullscreen"><svg class="ico" aria-hidden="true"><use href="#i-screen"></use></svg></button>
+    <button id="dateBtn" aria-expanded="false" aria-controls="calendar"><time data-time="panel"></time></button>
+    <button id="lockBtn" aria-label="Lock desktop" title="Lock desktop"><svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg></button>
+  </header>
+  <nav id="shortcuts" aria-label="Desktop shortcuts"></nav>
+  <nav id="dock" aria-label="Pinned applications"></nav>
+  <div id="windows"></div>
+  <nav id="launcher" class="popover" aria-label="All applications" hidden>
+    <div class="launcher-head"><img src="kuljit.jpg" alt="" width="42" height="42"><strong>Kuljit Singh</strong><button data-action="read"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg> Reader view</button></div>
+    <label class="search"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" id="search" autocomplete="off" aria-label="Search applications" placeholder="Search applications"></label>
+    <div id="appList"></div><p id="noApps" hidden>No matching applications.</p>
+  </nav>
+  <div id="calendar" class="popover" hidden></div>
+  <section id="lock" role="dialog" aria-modal="true" aria-label="Welcome to Kuljit Singh's portfolio" hidden>
+    <div class="lock-content">
+      <time data-time="large"></time><time data-time="day"></time>
+      <img src="kuljit.jpg" alt="" width="112" height="112">
+      <h1>Kuljit Singh</h1>
+      <p>Offensive Security Officer <span>·</span> Malware Analyst</p>
+      <button id="unlock"><svg class="ico" aria-hidden="true"><use href="#i-enter"></use></svg> Unlock desktop <kbd>Enter</kbd></button>
+      <button data-action="read"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg> Read as a page</button>
+    </div>
+  </section>
+</div>
+<template id="windowTemplate">
+  <section class="window" tabindex="-1" role="dialog">
+    <header class="titlebar"><div class="win-name"></div>
+      <div class="controls"><button data-win="min" aria-label="Minimize" title="Minimize"><svg class="ico" aria-hidden="true"><use href="#i-min"></use></svg></button><button data-win="max" aria-label="Maximize" title="Maximize"><svg class="ico" aria-hidden="true"><use href="#i-max"></use></svg></button><button data-win="close" aria-label="Close" title="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    </header>
+    <div class="win-body" tabindex="0"></div>
+  </section>
+</template>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

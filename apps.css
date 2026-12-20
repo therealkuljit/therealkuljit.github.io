@@ -1,0 +1,104 @@
+.win-body>section{padding:26px 30px 30px}
+.win-body .about{padding:32px 36px 0;min-height:100%;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 0 0,var(--accent-soft),transparent 55%)}
+.profile,.location,.actions,.actions a,.actions button,.award{display:flex;align-items:center}
+.profile{gap:25px}
+.profile img{width:122px;aspect-ratio:1;height:auto;border-radius:50%;box-shadow:0 0 0 3px var(--surface),0 0 0 5px #7092b788;flex:none}
+.headline{font-weight:500;color:var(--accent);margin-top:6px;font-size:1.1rem}
+.location{font-size:.93rem;gap:7px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.location span{width:1px;height:15px;background:#7992ad61;margin:0 6px}
+.location .ico{width:16px;height:16px}
+.bio{margin:26px 0 22px;line-height:1.65;font-size:1.03rem}
+.actions{gap:12px;flex-wrap:wrap}
+.actions a,.actions button{justify-content:center;padding:10px 17px;border-radius:7px;font-weight:600;font-size:.945rem;gap:9px;color:#fff}
+.primary{background:var(--blue);box-shadow:inset 0 0 0 1px #fff2,0 3px 15px #0002}
+.secondary{background:#b6d6ff0b;box-shadow:inset 0 0 0 1px #9db9d359}
+.actions a:hover,.actions button:hover{filter:brightness(1.16);text-decoration:none}
+.secondary:hover{background:#a4ceff1d}
+.metrics{margin:30px -36px 0;display:flex;align-items:stretch;border-top:1px solid var(--line);background:#03091233;padding:21px 0}
+.metrics a{color:var(--ink);display:flex;flex:1;flex-direction:column;text-align:center;justify-content:center;padding:0 7px}
+.metrics a+a{border-left:1px solid var(--line)}
+.metrics a:hover{color:var(--accent);text-decoration:none}
+.metrics strong{font-size:1.55rem;line-height:1.25;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.metrics small{font-size:.88rem;font-weight:500}
+.metrics span,.intro,.subtitle,.contacts small{color:var(--muted)}
+.metrics span{font-size:.875rem;margin-top:5px}
+.meta,.tech{font:500 .9rem/1.6 var(--mono);color:var(--accent)}
+.meta{margin-bottom:6px}
+.subtitle{margin:5px 0 14px}
+.timeline{padding-left:8px}
+.timeline article{padding:0 0 28px 24px;border-left:1px solid var(--line);position:relative}
+.timeline article:last-child{border-color:transparent;padding-bottom:10px}
+.timeline article:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);position:absolute;top:6px;left:-5px;box-shadow:0 0 0 5px var(--accent-soft)}
+.award{gap:8px;color:#ffe299}
+.intro{margin:-11px 0 19px}
+.groups{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.groups div{border-top:1px solid var(--line);padding:14px 12px 4px 0}
+.groups dt{font-weight:600;margin-bottom:5px;color:var(--accent)}
+.project-list details,.contacts>div,.learning li{background:var(--card);border:1px solid var(--line);border-radius:9px;margin-bottom:10px}
+.project-list summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;font-weight:600;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary span{flex:1}
+summary time{color:var(--muted);font-size:.875rem;font-weight:400}
+details[open] summary{color:var(--accent)}
+details[open] summary .ico{transform:rotate(180deg)}
+.project-list details>div{padding:0 18px 20px}
+.project-list ul{margin-top:13px}
+.tech{margin-top:16px}
+.contacts>div,.contacts a,.learning li{display:flex;align-items:center;gap:15px}
+.contacts a{flex:1;padding:14px 16px;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.contacts a:hover{color:var(--accent);text-decoration:none}
+.contacts a .ico:first-child{width:37px;height:37px}
+.contacts a .ico:last-child,.learning small{margin-left:auto;color:var(--muted)}
+.contacts button{padding:12px;margin-right:7px;color:var(--accent)}
+.contacts small{display:block;font-size:.875rem}
+.learning{list-style:none;padding:0;margin:16px 0 25px}
+.learning li{padding:15px}
+.learning .ico,.learning small{color:#ffd379}
+.learning small{font-size:.875rem}
+.win-body .resume{display:flex;height:100%;padding:0;flex-direction:column}
+.resume h2{display:none}
+.resume .actions{padding:10px 14px;gap:8px}
+.resume .actions a{padding:7px 11px;font-size:.875rem}
+.resume iframe{flex:1;width:100%;border:0;min-height:150px;background:#273044}
+.settings fieldset{border:0;margin:0 0 20px;padding:0}
+.settings legend,.settings h3{font-weight:600;font-size:1rem;padding:0 0 10px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.choices button{border-radius:7px;background:var(--card);border:1px solid var(--line);padding:8px;font-size:.89rem}
+.choices button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.choices i{display:block;height:8px;margin-bottom:6px;border-radius:4px;background:#438fff}
+.choices [data-value=matrix] i{background:#4de79a}
+.choices [data-value=red] i{background:#f05272}
+.choices[data-option=wall] i{height:53px;background:linear-gradient(135deg,#345c91,#040f21)}
+.choices [data-value=alpine] i{background:url(alpine.webp) center/cover}
+.choices [data-value=contour] i{background:url(contours.svg) center/cover}
+.settings label{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.settings input{width:18px;height:18px;accent-color:var(--blue)}
+.settings details{margin:0 0 15px}
+.settings summary{cursor:pointer;color:var(--accent)}
+.settings p{font-size:.92rem;margin-top:8px}
+.window.maximized .win-body>section:not(.resume){max-width:970px;margin:auto;padding-block:44px}
+.window.maximized .win-body .about{max-width:800px;min-height:0;background:none}
+.window.maximized .metrics{border-bottom:1px solid var(--line)}
+@media(max-height:680px){
+ .win-body .about{padding:18px 25px 0}
+ .about .profile img{width:90px}
+ .about .profile h1{font-size:1.95rem}
+ .about .bio{margin:17px 0;line-height:1.5;font-size:1rem}
+ .about .metrics{margin:18px -25px 0;padding:14px 0}
+}
+@container (max-width:540px){
+ .win-body>section,.win-body .about{padding:22px}
+ .profile{gap:17px}
+ .profile img{width:77px}
+ .profile h1{font-size:1.65rem}
+ .headline{font-size:.97rem}
+ .location{font-size:.85rem;gap:5px}
+ .location .ico,.location span{display:none}
+ .location{display:flex}.location span{display:inline-block}
+ .metrics{margin:20px -22px -22px}
+ .metrics span{font-size:.8rem}
+ .actions a{padding:9px 12px;font-size:.88rem}
+ .groups{grid-template-columns:1fr}
+ .project-list summary{flex-wrap:wrap}
+ summary time{order:3;width:100%}
+}

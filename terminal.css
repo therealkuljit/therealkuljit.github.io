@@ -1,0 +1,21 @@
+[data-window=terminal] .win-body{display:flex;flex-direction:column;background:#07101cf7;overflow:hidden}
+.term-bar{display:flex;gap:5px;background:#ffffff08;border-bottom:1px solid var(--line);padding:3px 9px}
+.term-bar button{font-size:.875rem;padding:3px 10px;border-radius:4px}
+.term-bar button:hover{background:#fff2}
+.shell-area{font:1rem/1.55 var(--mono);padding:17px 20px 32px;flex:1;overflow:auto;cursor:text;overflow-wrap:anywhere}
+.transcript,.prompt{white-space:pre-wrap}
+.prompt{display:block;margin-top:15px}
+.transcript>.prompt{margin-bottom:7px}
+.term-head{color:var(--accent);font-weight:bold}
+.quiet{color:#b7cbe0}
+.identity{color:var(--ok);font-weight:bold}
+.sign,.branches{color:var(--accent)}
+.where{color:#dfc6ff}
+.err{color:var(--error)}
+.input-line{position:relative}
+.command{display:block;position:relative;color:#f5f9ff;background:none;font:inherit;width:calc(100% - 4ch);margin-left:4ch;margin-top:-1.55em;border:0;padding:0;outline:none;caret-color:var(--ok);border-radius:0}
+.command:focus{box-shadow:0 1px #8abce72e}
+.transcript a{display:block;width:fit-content}
+.fetch{display:flex;align-items:center;gap:3ch;margin:18px 0}
+.fetch .ico{width:110px;height:100px}
+@container(max-width:540px){.fetch .ico{display:none}.shell-area{font-size:.92rem;padding:12px}.term-bar button{padding:4px 8px}}

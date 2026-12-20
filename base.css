@@ -1,0 +1,35 @@
+:root{
+ color-scheme:dark;--bg:#080f1b;--surface:#101a29;--chrome:#1b293c;--card:#162335;--ink:#f4f8ff;--muted:#b1c2d8;--line:#ffffff1d;--accent:#6abaff;--blue:#1966d9;--accent-soft:#398bf024;--ok:#68e4ba;--error:#ff939c;
+ --mono:"JetBrains Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+ font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55
+}
+:root[data-theme=matrix]{--surface:#0c1a18;--chrome:#142d27;--card:#112620;--ink:#f0fffa;--muted:#b2cdc1;--accent:#5de498;--blue:#09704b;--accent-soft:#35ec861c}
+:root[data-theme=red]{--surface:#1b141b;--chrome:#341e2a;--card:#2d1f27;--ink:#fff3f3;--muted:#d2bdc5;--accent:#ff898f;--blue:#ba2548;--accent-soft:#ff416921}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#8ea6c25e transparent}
+body,h1,h2,h3,p,ul,dl,dd{margin:0}
+body.desktop-on{overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{border:0;background:transparent;cursor:pointer;padding:0}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.ico{width:1.2em;height:1.2em;flex-shrink:0;display:inline-block;vertical-align:middle}
+.sprite{position:absolute;overflow:hidden}
+h1,h2,h3{line-height:1.22;letter-spacing:-.035em}
+h1{font-size:clamp(2rem,4vw,2.55rem);font-weight:700}
+h2{font-size:1.7rem;margin-bottom:20px}
+h3{font-size:1.15rem;margin-bottom:8px}
+p,li,dd{color:#d4dfed}
+p+p{margin-top:10px}
+ul{padding-left:1.3rem}
+li+li{margin-top:8px}
+li::marker{color:var(--accent)}
+strong{font-weight:650}
+kbd{font-family:var(--mono);font-size:.8rem;color:var(--muted);border:1px solid var(--line);background:#fff1;border-radius:4px;padding:2px 6px}
+::selection{background:#1969ce;color:white}
+#notice{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);padding:10px 18px;border-radius:8px;color:white;background:#172941;z-index:1000;font-size:.94rem;box-shadow:0 8px 40px #0006}
+#notice:empty{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root[data-motion=off] *,:root[data-motion=off] *::before,:root[data-motion=off] *::after{animation:none!important;transition:none!important}
