@@ -6,6 +6,10 @@
  --glow:color-mix(in srgb,var(--accent) 26%,transparent);--selection:var(--accent);--accent-soft:color-mix(in srgb,var(--accent) 13%,transparent);
  --ok:var(--secondary);--error:#ffacb7;font-family:var(--type)
 }
+:root[data-theme=blue-dragon]{
+ --bg:#061125;--surface:#0d1c33;--card:#152a47;--chrome:#1a3154;--ink:#f6faff;--muted:#b9cee9;--accent:#89ccff;--secondary:#83f0ff;--blue:#145aca;
+ --type:"Segoe UI",system-ui,sans-serif;--radius:9px
+}
 :root[data-theme=glyph-rain]{
  --bg:#020b07;--surface:#071a11;--card:#0f281a;--chrome:#103220;--ink:#e3ffea;--muted:#acd7b5;--accent:#68fba8;--secondary:#b2ff93;--blue:#08653a;
  --type:var(--mono);--radius:6px;--pointer:crosshair
@@ -119,13 +123,46 @@ dialog header button{width:44px;height:44px;background:var(--card);border-radius
 .choices button[aria-pressed=true]:before{content:"✓";position:absolute;right:6px;top:6px;border-radius:50%;background:var(--accent);color:var(--bg);font:bold 14px/21px system-ui;width:21px}
 .choices canvas{display:block;width:100%;height:auto;aspect-ratio:2}
 .choices span{display:grid;place-items:center;width:100%;flex:1;padding:8px 4px;font-size:.84375rem;line-height:1.25;overflow-wrap:anywhere}
+@media(min-width:360px){
+ .choices [data-scene=blue-dragon]{grid-column:1/-1;flex-direction:row;align-items:center;gap:4%;padding-right:32px}
+ .choices [data-scene=blue-dragon] canvas{width:34%;aspect-ratio:2}
+ .choices [data-scene=blue-dragon] span{justify-items:start;text-align:left;font-weight:650;font-size:.92rem}
+ .choices [data-scene=blue-dragon] span:after{content:"Default";font-size:.78rem;color:var(--muted);font-weight:400;margin-top:2px}
+}
 .settings .reset,.settings summary{font-size:.92rem;color:var(--accent);cursor:pointer;min-height:44px;padding:12px 0}
 .settings .reset{margin-top:12px}
 @container(max-width:420px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}dialog{padding:15px}.choices canvas{aspect-ratio:2.55}}
 @media(prefers-contrast:more){:root{--line:var(--muted);--glass:var(--surface)}}
 
-/* The two layered scenes need no JavaScript animation loop. */
+/* Layered scenes need no JavaScript animation loop. */
+[data-theme=blue-dragon] #drift{animation:updraft 12s steps(288,end) alternate infinite}
+@keyframes updraft{
+ from{transform:translate3d(-3%,7%,0) scale(1.16);opacity:.65}
+ to{transform:translate3d(3%,-7%,0) scale(1.16);opacity:1}
+}
+[data-theme=blue-dragon] #sky:before,[data-theme=blue-dragon] #sky:after{
+ content:"";position:absolute;z-index:1;inset:80% auto auto 12.8%;width:clamp(82px,12vw,228px);height:74px;
+ --dx:18.7vw;--dy:-12.2dvh;opacity:0;
+ background:radial-gradient(ellipse 50% 3% at center,#fff,#88eaffab 40%,transparent),
+  radial-gradient(ellipse 12% 28% at center,#defbffcc,transparent),
+  radial-gradient(ellipse closest-side,#48dcff80,transparent);
+ animation:glint 7s steps(84,end) infinite -4s
+}
+[data-theme=blue-dragon] #sky:after{
+ inset:76% auto auto 63%;--dx:36vw;--dy:-24dvh;animation:glint 10s steps(120,end) infinite -1s
+}
+@media(orientation:portrait){
+ [data-theme=blue-dragon] #sky:before{--dx:34.2vw;--dy:-7.2dvh}
+ [data-theme=blue-dragon] #sky:after{inset:38% auto auto 61%;--dx:42vw;--dy:-9dvh}
+}
+@keyframes glint{
+ 0%{transform:translate(-50%,-50%) rotate(atan2(var(--dy),var(--dx)));opacity:0}
+ 50%{transform:translate(calc(-50% + var(--dx)/2),calc(-50% + var(--dy)/2)) rotate(atan2(var(--dy),var(--dx)));opacity:1}
+ 100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(atan2(var(--dy),var(--dx)));opacity:0}
+}
+[data-theme=blue-dragon] #sky[data-play=off]:before,[data-theme=blue-dragon] #sky[data-play=off]:after{animation-play-state:paused}
+[data-theme=blue-dragon] #fade{z-index:2}
 [data-theme=stealth] #drift{animation:ribbons 22s steps(528,end) alternate infinite;transform-origin:center}
 [data-theme=rain-glass] #drift{height:200%;animation:showers 18s steps(540,end) infinite}
 #sky[data-play=off] #drift{animation-play-state:paused}
@@ -134,5 +171,5 @@ dialog header button{width:44px;height:44px;background:var(--card);border-radius
  to{transform:translate3d(3%,-2%,0) scale(1.09,1.16)}
 }
 @keyframes showers{from{transform:translate3d(0,-50%,0)}to{transform:translate3d(0,0,0)}}
-:is([data-theme=stealth],[data-theme=rain-glass]) :is(#panel,#dock,#favorites,.popover){backdrop-filter:none}
+:is([data-theme=stealth],[data-theme=rain-glass],[data-theme=blue-dragon]) :is(#panel,#dock,#favorites,.popover){backdrop-filter:none}
 :is([data-theme=rain-glass],[data-theme=neon-horizon]) #sky:after{background:radial-gradient(ellipse at 50% 36%,#0005,transparent 88%),linear-gradient(#0003,#0001 70%,#0004)}

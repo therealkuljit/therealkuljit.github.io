@@ -1,22 +1,25 @@
 'use strict';
 // Only these local scripts can be loaded, regardless of stored or typed values.
 const catalog={
+  'blue-dragon':['Blue Dragon','❯'],
   stealth:['Stealth','❯'], 'glyph-rain':['Glyph Rain','λ'], 'neon-city':['Neon City','»'],
   wasteland:['Wasteland Terminal','>'], surveillance:['Surveillance Grid','⌖'],
   'red-static':['Red Static','#'], 'neon-horizon':['Neon Horizon','⟫'],
   'rain-glass':['Rain Glass','∿'], amber:['Amber Console','>_']
 };
 const themeIds=Object.keys(catalog);
-const legacy={blue:'stealth',matrix:'glyph-rain',red:'red-static',alpine:'stealth',plain:'stealth',contour:'surveillance'};
-const defaults={theme:'rain-glass',low:false,auto:false,version:3};
+const legacy={kali:'blue-dragon',blue:'stealth',matrix:'glyph-rain',red:'red-static',alpine:'stealth',plain:'stealth',contour:'surveillance'};
+const defaults={theme:'blue-dragon',low:false,auto:false,version:4};
 const pref={...defaults};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const root=document.documentElement;
 const storeKey='kuljit.settings';
 try{
   const p=JSON.parse(localStorage.getItem(storeKey)||'{}');
-  // Earlier versions saved Stealth on every first visit, even without a user choice.
-  if(p.version!==3&&['stealth','blue'].includes(p.theme)&&!p.auto)pref.theme=defaults.theme;
+  // Earlier builds saved their defaults even if the visitor never picked a theme.
+  const oldDefault=p.version===3?p.theme==='rain-glass':
+    (p.version??0)<3&&['stealth','blue'].includes(p.theme);
+  if(oldDefault&&!p.auto)pref.theme=defaults.theme;
   else if(Object.hasOwn(catalog,p.theme))pref.theme=p.theme;
   else if(Object.hasOwn(legacy,p.theme))pref.theme=legacy[p.theme];
   pref.low=p.low===true||p.motion==='off';
